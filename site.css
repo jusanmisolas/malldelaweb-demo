@@ -223,19 +223,25 @@ html{scroll-padding-top:84px}
 
 .reference-home .intro{padding:clamp(44px,6vw,86px) 0 clamp(44px,6vw,86px) var(--gutter);max-width:46%}
 .reference-home .intro h1{font-size:clamp(36px,3.75vw,58px);letter-spacing:-.035em}
-.reference-home .intro p{line-height:1.45}
+.reference-home .intro p{max-width:36ch;line-height:1.55;margin:18px 0 25px}
 .reference-home .eyebrow{font-weight:500;letter-spacing:.13em}
 .reference-home .scene{left:39%}
 .reference-home .scene::after{background:linear-gradient(90deg,#ebe6de,transparent 25%)}
-.reference-areas{padding:28px 6%;background:#f4f1eb}
+.reference-areas{padding:clamp(18px,2.5vw,34px) var(--gutter);background:#f4f1eb;border-top:1px solid var(--line)}
 .reference-areas svg{width:35px;height:35px;color:#876c4c}
 .reference-areas h2{font-size:15px;text-transform:uppercase;margin:9px 0 6px}
-.reference-areas p{line-height:1.3}
+.reference-areas p{max-width:24ch;margin:6px auto 0;line-height:1.45;color:#514639}
 .reference-home .copy{padding:clamp(32px,4vw,58px) 8%}
 .reference-home .copy h2{margin:5px 0;font-size:clamp(25px,2.4vw,38px)}
 .reference-home .copy p{font-size:15px;line-height:1.6;margin:16px 0 20px}
 
-@media(max-width:1100px){.reference-home .header-consult{display:none}}
+@media(max-width:1200px){.reference-home .header-consult{display:none}}
+@media(min-width:921px){
+  .reference-home>header{gap:clamp(12px,1.4vw,22px)}
+  .reference-home>header>nav{flex-wrap:nowrap;gap:clamp(10px,1.2vw,19px)}
+  .reference-home>header>nav a,.reference-home .header-consult{white-space:nowrap}
+  .reference-home .header-consult{flex:none;padding-inline:16px}
+}
 @media(max-width:740px){
  .reference-home{width:100%;margin:0;border-radius:0}
  .reference-home .intro{max-width:none;padding:36px var(--gutter)}
@@ -245,8 +251,29 @@ html{scroll-padding-top:84px}
  .reference-home .copy{padding-inline:var(--gutter)}
 }
 
-@media(min-width:741px){.reference-areas{grid-template-columns:repeat(5,minmax(0,1fr))}}
-@media(max-width:740px){.reference-areas a:last-child{grid-column:1/-1}}
+.reference-home .reference-areas{grid-template-columns:repeat(6,minmax(0,1fr));grid-auto-rows:1fr;gap:0;padding-block:8px}
+.reference-home .reference-areas a{
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:flex-start;
+  gap:8px;
+  padding:12px 10px;
+  border:0;
+  border-right:1px solid var(--line);
+  border-radius:0;
+}
+.reference-home .reference-areas a:nth-child(6n){border-right:0}
+.reference-home .reference-areas a:nth-child(-n+6){border-bottom:1px solid var(--line)}
+.reference-home .reference-areas svg{flex:none;width:28px;height:28px}
+.reference-home .reference-areas h2{margin:0;font-size:.875rem;line-height:1.3;text-wrap:balance;overflow-wrap:break-word}
+@media(max-width:740px){
+  .reference-home .reference-areas{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .reference-home .reference-areas a{border-right:1px solid var(--line);border-bottom:1px solid var(--line)}
+  .reference-home .reference-areas a:nth-child(2n){border-right:0}
+  .reference-home .reference-areas a:nth-last-child(-n+2){border-bottom:0}
+}
+
 
 .header-wordmark{display:grid;flex:none;justify-items:center;gap:4px;color:#211c17;line-height:1}
 .header-wordmark span{font-family:Georgia,serif;font-size:clamp(18px,2vw,28px);letter-spacing:.17em;white-space:nowrap}
@@ -258,14 +285,14 @@ html{scroll-padding-top:84px}
 
 .contact-section{background:#ece5da}
 .contact-section .contact-grid{align-items:start}
-.contact-section .contact-grid>section{min-width:0;padding:clamp(16px,2.4vw,30px);border:1px solid var(--line);border-radius:10px;background:#fbf8f3;scroll-margin-top:16px}
+.contact-section .contact-grid>section{min-width:0;padding:clamp(16px,2.4vw,30px);border:1px solid var(--line);border-radius:4px;background:#fbf8f3;scroll-margin-top:16px}
 .contact-section h3{margin:0 0 10px;font-size:clamp(23px,2.4vw,30px)}
 .contact-section #consultation{padding:0;border:0;box-shadow:none}
 .office-contact-links p{margin:4px 0;overflow-wrap:anywhere}
 .contact-section .office-map{padding:0;border:0;background:transparent}
 .contact-section .office-map iframe{height:clamp(200px,23vw,275px)}
 
-.contact-section .contact-grid{align-items:stretch;gap:clamp(16px,2vw,24px)}
+.contact-section .contact-grid{align-items:start;gap:clamp(18px,2.5vw,30px)}
 .contact-section .contact-grid>section{display:flex;flex-direction:column;background:#fbf8f3}
 .contact-section #consultation{background:transparent;border-radius:0}
 .contact-section .contact-intro,.contact-section .office-address{margin:0 0 16px;color:#514639}
@@ -320,7 +347,8 @@ header nav a:hover,header nav a:focus-visible{color:var(--brass-hover)}
 .footer-grid .footer-wordmark{margin-bottom:0}
 @media(max-width:600px){
   .reference-areas{gap:8px}
-  .reference-areas a{padding:10px 6px}
+  .reference-areas a{padding:12px 8px;border-bottom:1px solid var(--line)}
+ .reference-areas a:last-child{border-bottom:0}
   .site-footer .footer-grid{row-gap:24px}
 }
 
@@ -352,8 +380,9 @@ header nav a:hover,header nav a:focus-visible{color:var(--brass-hover)}
 .consultation-faq details{
   padding:0;
   border:1px solid var(--line);
-  border-radius:6px;
+  border-radius:4px;
   background:#fbf8f3;
+  overflow:hidden;
 }
 .consultation-faq details+details{margin-top:10px}
 .consultation-faq summary{
@@ -365,6 +394,7 @@ header nav a:hover,header nav a:focus-visible{color:var(--brass-hover)}
   padding:12px clamp(14px,2vw,24px);
   font-weight:600;
   list-style:none;
+  background:#f2eade;
 }
 .consultation-faq summary::-webkit-details-marker{display:none}
 .consultation-faq summary::after{
@@ -396,7 +426,8 @@ header nav a:hover,header nav a:focus-visible{color:var(--brass-hover)}
 
 /* Inset the chevron while keeping the native select interaction. */
 .contact-section select,
-.guide-filter select {
+.guide-filter select,
+.schedule-picker-body select {
   appearance: none;
   padding-inline-end: 42px;
   background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='m3.5 6 4.5 4.5L12.5 6' fill='none' stroke='%2372532f' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
@@ -414,10 +445,406 @@ header nav a:hover,header nav a:focus-visible{color:var(--brass-hover)}
   }
 }
 
-.reference-home .lower>h2{margin-bottom:clamp(22px,3vw,34px)}
+.reference-home .lower>h2{margin-bottom:clamp(24px,3vw,36px)}
 .reference-home #practice .grid,.reference-home #team .grid,.reference-home #articles .grid{gap:clamp(16px,2vw,26px)}
-.reference-home #practice .card-link{padding:clamp(18px,2vw,26px)}
+.reference-home #practice .card-link{
+  display:grid;
+  grid-template-columns:auto minmax(0,1fr);
+  grid-template-rows:auto 1fr;
+  align-content:start;
+  column-gap:clamp(12px,1.5vw,20px);
+  padding:clamp(18px,2vw,26px);
+}
+.reference-home #practice .service-icon{grid-row:span 2;margin:0}
+.reference-home #practice h3{margin:0}
+.reference-home #practice p{grid-column:2;margin:6px 0 0;color:#514639}
 .reference-home #practice article{grid-column:auto}
 .reference-home .practice-more{margin-top:24px}
 .reference-home .site-footer{padding-top:clamp(32px,4vw,52px)}
 @media(min-width:1050px){.reference-home #practice .grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+/* Homepage rhythm and shared card edges. */
+.reference-home section.lower{padding-block:clamp(42px,5.8vw,84px)}
+.reference-home .grid article{border-radius:4px;box-shadow:none}
+.reference-home .lawyer-card img{border-radius:2px}
+.reference-home .lawyer-card h3{line-height:1.2}
+.reference-home .guide-card-copy p{color:#514639}
+.reference-home .scene{background-size:cover}
+@media(max-width:740px){
+  .reference-home section.lower{padding-block:42px}
+  .reference-home .scene{height:clamp(200px,42vw,300px);background-size:100% 100%}
+}
+
+/* Practice cards open accessible service dialogs. */
+.reference-home #practice .grid{align-items:stretch}
+.reference-home #practice article{position:relative;padding:0}
+.reference-home #practice article>span[id]{position:absolute;top:0}
+#practice button.practice-trigger{
+  display:grid;
+  grid-template-columns:auto minmax(0,1fr);
+  align-items:center;
+  column-gap:16px;
+  row-gap:6px;
+  width:100%;
+  height:100%;
+  min-height:112px;
+  padding:clamp(18px,2vw,26px);
+  border:0;
+  border-radius:inherit;
+  background:transparent;
+  color:inherit;
+  text-align:left;
+  font:inherit;
+  cursor:pointer;
+}
+#practice button.practice-trigger:hover{background:#f1e9dd}
+.reference-home #practice .practice-trigger .service-icon{grid-row:span 2;margin:0}
+.practice-title{font-family:Georgia,serif;font-size:clamp(18px,1.6vw,23px);line-height:1.3}
+.practice-description{grid-column:2;font-size:1rem;line-height:1.5;color:#514639}
+.practice-dialog{
+  width:min(680px,calc(100% - 32px));
+  max-height:calc(100dvh - 48px);
+  margin:auto;
+  padding:0;
+  border:1px solid var(--line);
+  border-radius:4px;
+  background:#fbf8f3;
+  color:#211c17;
+  box-shadow:0 24px 80px #211c1740;
+  overflow:auto;
+}
+.practice-dialog::backdrop{background:#211c17a6}
+body:has(.practice-dialog[open]){overflow:hidden}
+.practice-dialog-header{
+  display:flex;
+  align-items:start;
+  justify-content:space-between;
+  gap:20px;
+  padding:clamp(20px,4vw,32px);
+  background:#f2eade;
+  border-bottom:1px solid var(--line);
+}
+.practice-dialog-header h2{margin:0;font-size:clamp(25px,4vw,34px);line-height:1.2}
+.practice-dialog-header form{margin:0;flex:none}
+.dialog-close{
+  display:grid;
+  place-items:center;
+  width:44px;
+  height:44px;
+  margin:-8px -8px 0 0;
+  border:1px solid #a99379;
+  border-radius:0;
+  background:transparent;
+  color:var(--brass);
+  font:28px/1 Arial,sans-serif;
+  cursor:pointer;
+}
+.dialog-close:hover{background:#e8dccb}
+.practice-services{padding:clamp(20px,4vw,32px)}
+.practice-services ul{margin:0 0 26px;padding-left:20px;font-size:1rem;line-height:1.6}
+.practice-services li+li{margin-top:12px}
+.practice-services .button{max-width:100%}
+/* Plain client guides with clear steps and compact references. */
+.article-page .client-guide{font-size:1rem;line-height:1.65}
+.client-guide h1{font-size:clamp(30px,4vw,48px);line-height:1.15}
+.client-guide h2{margin-top:28px;font-size:26px}
+.client-guide ol,.client-guide ul{padding-left:24px}
+.client-guide .guide-steps li{padding-left:5px;margin-bottom:14px}
+.client-guide .guide-sources{font-size:.875rem;line-height:1.5}
+.client-guide .guide-sources li{margin-bottom:10px}
+.client-guide .source-reference{font-size:.8em;color:var(--brass);text-decoration:underline;text-underline-offset:3px}
+.client-guide .source-date{font-size:.8125rem;color:#625341;margin-top:16px}
+.client-guide .guide-sources li[id]{scroll-margin-top:100px}
+
+.schedule-dialog{
+  width:min(540px,calc(100% - 24px));max-height:calc(100dvh - 32px);
+  padding:0;border:1px solid var(--line);border-radius:4px;
+  background:#fbf8f3;color:#211c17;overflow:auto;
+}
+.schedule-dialog::backdrop{background:#211c17a6}
+body:has(.schedule-dialog[open]){overflow:hidden}
+.schedule-picker-body{padding:clamp(16px,3vw,28px)}
+.calendar-navigation{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:16px}
+.calendar-navigation h3{margin:0;font-size:22px;text-align:center}
+.calendar-navigation button{min-height:40px;border:1px solid var(--line);background:transparent;color:var(--brass);padding:6px 10px;cursor:pointer}
+.calendar-weekdays,.calendar-days{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px}
+.calendar-weekdays{text-align:center;font-size:.8125rem;color:#625341;margin-bottom:8px}
+.calendar-days button{min-height:42px;border:1px solid transparent;background:transparent;color:inherit;font:inherit;cursor:pointer}
+.calendar-days button:hover{background:#eee4d6;border-color:var(--line)}
+.calendar-days button[aria-pressed="true"]{background:#82663e;color:#fff}
+.calendar-days button:disabled{color:#a49a8d;cursor:default;background:transparent}
+.schedule-picker-body label{margin-top:20px}
+.schedule-picker-body .button:disabled{opacity:.5;cursor:default}
+#schedule{cursor:pointer}
+#schedule::-webkit-calendar-picker-indicator{display:none}
+
+
+/* Shared type, spacing, and controls across the final layouts. */
+body{font-size:1rem;line-height:1.6}
+.site{--gutter:clamp(20px,5.5vw,80px)}
+.site>header{min-height:76px;padding-block:12px}
+header>nav{flex-wrap:nowrap;gap:clamp(8px,1vw,14px)}
+header nav a{
+  display:inline-flex;align-items:center;min-height:44px;
+  font-size:.875rem;letter-spacing:.045em;line-height:1.3;
+}
+.button{min-height:48px;font-size:.875rem;letter-spacing:.075em;padding:12px 22px}
+.button-secondary{background:transparent}
+.button:disabled{cursor:default}
+header .header-wordmark span{font-size:24px}
+.reference-home .intro p,.reference-home .copy p{font-size:1rem;line-height:1.6}
+.reference-home section.lower{padding-block:clamp(42px,5vw,72px)}
+.reference-home .lower>h2{margin-bottom:28px}
+.practice-title{line-height:1.25}
+#practice button.practice-trigger{align-content:center;min-height:132px;row-gap:8px}
+#practice button.practice-trigger:focus-visible{outline:2px solid var(--brass);outline-offset:-3px}
+.reference-home #team .lawyer-card{display:flex;flex-direction:column}
+.reference-home #team .lawyer-card img{margin-bottom:20px}
+.reference-home #team .lawyer-card h3{line-height:1.3;margin-bottom:10px}
+.reference-home #team .lawyer-card>p{margin-top:auto;padding-top:4px}
+.guide-preview{height:clamp(130px,13vw,170px)}
+.guide-card-copy{padding:24px}
+.guide-card-copy h3{line-height:1.25}
+.guide-card-copy .eyebrow{display:block;font-size:.8125rem;line-height:1.5;letter-spacing:.075em}
+.guide-card-copy p{font-size:1rem;line-height:1.6}
+.contact-section .contact-grid{column-gap:28px}
+.contact-section .contact-grid>section{padding:clamp(20px,2.5vw,34px)}
+.contact-section .contact-intro{margin:4px 0 22px;line-height:1.6}
+.contact-section h3{line-height:1.2}
+.contact-section input,.contact-section select{min-height:48px;border-color:#ad9e89;border-radius:3px}
+.contact-section label{margin-top:18px;margin-bottom:7px;line-height:1.4}
+.form-row{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.form-row>div{min-width:0}
+.contact-section #consultation .form-row label{margin-top:18px}
+.contact-section #schedule-timezone{font-size:.8125rem;margin:7px 0 0;color:#625341}
+.contact-section #consultation button{margin-top:22px}
+.contact-section .office-address{line-height:1.65}
+.contact-section .office-contact-links{margin-top:8px;margin-bottom:20px}
+.office-contact-links a{padding-block:5px}
+.contact-section .office-map{margin-top:4px}
+.contact-section .office-map iframe{height:300px;margin-bottom:18px;border-radius:3px}
+.consultation-faq{margin-top:36px}
+.consultation-faq summary{min-height:56px;font-size:1rem;line-height:1.45}
+.consultation-faq p{line-height:1.65}
+.site-footer{font-size:.875rem;line-height:1.65}
+.footer-grid{gap:28px}
+.footer-grid h2{font-size:22px;margin-bottom:14px}
+.footer-grid nav a{display:table;min-height:36px;font-size:.875rem;letter-spacing:.055em;padding-block:4px}
+.footer-grid a{overflow-wrap:anywhere}
+.footer-bottom{align-items:center;font-size:.8125rem;padding-top:20px}
+.guide-filter{max-width:460px;margin:24px 0 30px}
+.guide-filter label{font-size:.875rem;margin-bottom:8px}
+.guide-filter select{min-height:48px;font-size:1rem;border-color:#ad9e89;border-radius:3px}
+.guide-index .grid{align-items:start}
+.guide-index .grid>article{padding:26px;border-radius:4px;box-shadow:none}
+.guide-index .grid h2{font-size:26px;line-height:1.25;margin:0 0 16px}
+.guide-index .grid .read{margin:0;padding-block:6px;line-height:1.5;font-size:1rem}
+.guide-index li+li{margin-top:4px}
+.guide-index .grid>article:has(li:nth-child(6)){grid-column:1/-1}
+.guide-index .grid>article:has(li:nth-child(6)) ul{columns:2;column-gap:40px}
+.guide-index .grid li{break-inside:avoid}
+.guide-index .grid:has(>article[hidden]){grid-template-columns:1fr}
+.guide-index .grid:has(>article[hidden]) article:not([hidden]) ul{columns:2;column-gap:40px}
+.article-page{padding-block:42px;max-width:840px}
+.article-page .client-guide{line-height:1.7}
+.client-guide .eyebrow{margin-top:24px;line-height:1.5;font-size:.8125rem}
+.practice-dialog-header{position:sticky;top:0;z-index:1;gap:16px}
+.practice-dialog-header h2{line-height:1.25}
+.dialog-close{flex:none}
+.practice-services ul{margin-bottom:24px;line-height:1.65}
+.practice-services li+li{margin-top:10px}
+.calendar-navigation button{min-height:44px;font:inherit;font-size:.875rem}
+.calendar-weekdays{font-size:.875rem}
+.calendar-days button{min-height:44px}
+.schedule-picker-body .note{line-height:1.5}
+@media(max-width:1320px){
+  .site>header>.button{display:none}
+}
+@media(max-width:1100px){
+  .site>header>nav{display:none}
+  .mobile-nav{display:block;margin-left:auto;border:0;padding:0}
+  .mobile-nav summary{min-height:44px;font-size:.875rem;border-radius:3px}
+  .mobile-nav[open] nav{
+    display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px 16px;
+    position:absolute;inset:100% 0 auto;background:#f4f1eb;
+    padding:16px var(--gutter);border-top:1px solid var(--line);
+    box-shadow:0 10px 20px #211c171c;
+    max-height:calc(100dvh - 80px);overflow:auto;
+  }
+  .mobile-nav nav a{white-space:normal;padding:10px 0}
+  .reference-home .reference-areas{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .reference-home .reference-areas a{border-right:1px solid var(--line);border-bottom:1px solid var(--line)}
+  .reference-home .reference-areas a:nth-child(3n){border-right:0}
+  .reference-home .reference-areas a:nth-last-child(-n+3){border-bottom:0}
+}
+@media(max-width:740px){
+  .site>header{min-height:72px}
+  header .header-wordmark span{font-size:20px}
+  .reference-home .intro{padding-block:36px}
+  .reference-home .intro h1{line-height:1.1}
+  .reference-home .reference-areas{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .reference-home .reference-areas a{border-right:1px solid var(--line);border-bottom:1px solid var(--line);padding:12px 8px}
+  .reference-home .reference-areas a:nth-child(3n){border-right:1px solid var(--line)}
+  .reference-home .reference-areas a:nth-child(2n){border-right:0}
+  .reference-home .reference-areas a:nth-last-child(-n+3){border-bottom:1px solid var(--line)}
+  .reference-home .reference-areas a:nth-last-child(-n+2){border-bottom:0}
+  .reference-home section.lower{padding-block:42px}
+  .reference-home .copy{padding-block:30px}
+  .reference-home .lower>h2{margin-bottom:24px}
+  .reference-home #practice .grid{grid-template-columns:1fr}
+  #practice button.practice-trigger{min-height:120px;padding:20px;column-gap:14px}
+  .practice-title{font-size:21px}
+  .guide-card-copy{padding:20px}
+  .contact-section .contact-grid{gap:24px}
+  .contact-section .office-map iframe{height:260px}
+  .guide-index .grid>article{padding:22px}
+  .guide-index .grid>article ul,
+  .guide-index .grid>article:has(li:nth-child(6)) ul,
+  .guide-index .grid:has(>article[hidden]) article:not([hidden]) ul{columns:1}
+  .guide-index .grid h2{font-size:24px}
+  .practice-dialog{max-height:calc(100dvh - 24px)}
+  .practice-dialog-header{padding:22px}
+  .practice-dialog-header h2{font-size:26px}
+  .practice-services{padding:22px}
+}
+@media(max-width:600px){
+  .form-row{grid-template-columns:1fr;gap:0}
+  .practice-services .button{width:100%}
+  .article-page{padding-inline:22px}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+
+/* Group longer service lists into clear, scannable sections. */
+.practice-services .service-group{margin:0 0 26px;padding:0;background:none;border:0}
+.practice-services .service-group h3{font-family:inherit;font-size:16px;font-weight:600;line-height:1.5;margin:0 0 10px;color:var(--ink,#27231d)}
+.practice-services .service-group ul{margin:0;padding-left:22px}
+.practice-services .service-group li{margin:0 0 9px;line-height:1.6}
+
+.contact-section #consultation textarea{display:block;width:100%;min-height:140px;padding:12px;font:inherit;font-size:16px;line-height:1.6;color:inherit;background:#fff;border:1px solid #ad9e89;border-radius:3px;resize:vertical}
+.contact-section #consultation textarea:focus-visible{outline:2px solid #735532;outline-offset:3px}
+
+/* Lawyer credentials: native, keyboard-accessible disclosures. */
+.reference-home #team .grid{align-items:start}
+.reference-home #team .lawyer-card>p{margin-top:0;margin-bottom:0}
+.lawyer-credentials{margin-top:22px;border-top:1px solid var(--line,#d8cfc0)}
+.lawyer-credentials details{border-bottom:1px solid var(--line,#d8cfc0)}
+.lawyer-credentials summary{display:flex;align-items:center;justify-content:space-between;gap:16px;list-style:none;cursor:pointer;padding:16px 0;min-height:52px;font-size:14px;font-weight:600;line-height:1.5;color:#604c34}
+.lawyer-credentials summary::-webkit-details-marker{display:none}
+.lawyer-credentials summary::after{content:"";flex:0 0 7px;width:7px;height:7px;border-right:1.5px solid currentColor;border-bottom:1.5px solid currentColor;transform:rotate(45deg);margin-right:4px;transition:transform .15s}
+.lawyer-credentials details[open]>summary::after{transform:rotate(225deg)}
+.lawyer-credentials summary:hover{color:#29231b}
+.lawyer-credentials summary:focus-visible{outline:2px solid #735532;outline-offset:3px}
+.lawyer-credentials dl{margin:0;padding:0 0 18px;font-size:14px;line-height:1.6}
+.lawyer-credentials dl>div+div{margin-top:18px}
+.lawyer-credentials dt{font-weight:600}
+.lawyer-credentials dd{margin:3px 0 0;color:#514c44}
+@media(prefers-reduced-motion:reduce){.lawyer-credentials summary::after{transition:none}}
+
+.lawyer-credentials h4{font-family:inherit;font-size:14px;font-weight:600;line-height:1.5;margin:4px 0 12px;color:#604c34}
+
+.lawyer-name-dropdown{margin-top:0;border-top:0}
+.lawyer-name-dropdown summary{display:grid;grid-template-columns:1fr auto;gap:8px 14px;padding-top:0;align-items:start}
+.reference-home #team .lawyer-name-dropdown summary h3{grid-column:1;grid-row:1;margin:0;color:var(--ink,#27231d);font-weight:400}
+.lawyer-name-dropdown summary p{grid-column:1;grid-row:2;margin:0;font-size:16px;font-weight:400;color:#514c44}
+.lawyer-name-dropdown summary::after{grid-column:2;grid-row:1;margin-top:10px}
+.lawyer-name-dropdown details[open] summary{margin-bottom:12px}
+
+/* Restore the original compact desktop navigation. */
+@media(min-width:1101px){
+ .site>header{min-height:67px;padding-block:10px}
+ header>nav a{font-size:11px;letter-spacing:.11em}
+ header>nav{gap:clamp(12px,1.2vw,19px)}
+}
+
+/* A restrained scale for headings, cards, and controls. */
+.site{--gutter:clamp(20px,4.5vw,64px)}
+.reference-home .intro{padding-block:clamp(36px,4.2vw,60px)}
+.reference-home .intro h1{font-size:clamp(32px,3.25vw,48px);line-height:1.08}
+.reference-home .intro p{margin:16px 0 22px;max-width:38ch}
+.reference-home section.lower{padding-block:clamp(32px,3.5vw,48px)}
+.reference-home .lower>h2{font-size:clamp(27px,2.6vw,36px);margin:0 0 22px;line-height:1.15}
+.reference-home .copy{padding-block:clamp(28px,3vw,42px)}
+.reference-home .copy h2{font-size:clamp(25px,2.2vw,32px);line-height:1.15}
+.button{min-height:42px;padding:10px 18px;font-size:12px;letter-spacing:.085em;gap:7px}
+.button .ui-icon{width:16px;height:16px}
+.reference-home .grid{gap:18px}
+#practice button.practice-trigger{min-height:110px;padding:18px;row-gap:6px;column-gap:14px}
+.practice-title{font-size:clamp(18px,1.45vw,21px)}
+.reference-home #practice .service-icon{width:34px;height:34px}
+.reference-home .reference-areas svg{width:25px;height:25px}
+.reference-home .reference-areas a{padding:10px 8px;gap:7px}
+.reference-home .reference-areas h2{font-size:13px}
+.reference-home #team .lawyer-card{padding:20px}
+.reference-home #team .lawyer-card img{max-height:300px;margin-bottom:16px}
+.reference-home #team .lawyer-card h3{font-size:21px;line-height:1.25}
+.lawyer-name-dropdown summary p{font-size:14px}
+.lawyer-credentials summary{padding-block:12px;min-height:44px}
+.lawyer-name-dropdown summary{padding-top:0}
+.lawyer-credentials dl>div+div{margin-top:14px}
+.guide-preview{height:125px}
+.guide-card-copy{padding:20px}
+.guide-card-copy h3{font-size:21px;line-height:1.3;margin:8px 0 10px}
+.guide-card-copy .eyebrow{font-size:12px}
+.contact-section .contact-grid{gap:24px}
+.contact-section .contact-grid>section{padding:24px}
+.contact-section h3{font-size:27px;margin:0 0 16px}
+.contact-section .contact-intro{margin-bottom:18px}
+.contact-section input,.contact-section select{min-height:44px;padding-block:9px}
+.contact-section label,.contact-section #consultation .form-row label{margin-top:14px;margin-bottom:6px}
+.contact-section #consultation label:first-child{margin-top:0}
+.contact-section #consultation textarea{min-height:112px;padding:10px 12px}
+.contact-section #consultation button{margin-top:18px}
+.contact-section .office-map iframe{height:270px}
+.consultation-faq{margin-top:28px}
+.consultation-faq h3{font-size:25px}
+.consultation-faq summary{min-height:46px;padding-block:12px;font-size:14px}
+.consultation-faq p{font-size:15px}
+.footer-grid{gap:24px}
+.footer-grid h2{font-size:20px;margin-bottom:10px}
+.footer-grid nav a{font-size:12px;min-height:30px;padding-block:3px}
+.footer-bottom{padding-top:16px}
+.guide-filter{margin:20px 0 24px;max-width:400px}
+.guide-filter select{min-height:44px}
+.guide-index .grid>article{padding:22px}
+.guide-index .grid h2{font-size:24px;margin-bottom:12px}
+.article-page h1{font-size:clamp(30px,3.5vw,42px)}
+.article-page h2{font-size:25px}
+.practice-dialog-header{padding:22px 24px}
+.practice-dialog-header h2{font-size:27px}
+.practice-services{padding:22px 24px}
+.practice-services .service-group{margin-bottom:22px}
+@media(max-width:740px){
+ .site>header{min-height:64px;padding-block:8px}
+ .reference-home .intro{padding-block:30px}
+ .reference-home .intro h1{font-size:clamp(30px,8vw,38px)}
+ .reference-home .copy{padding-block:28px}
+ .reference-home section.lower{padding-block:32px}
+ .reference-home #practice button.practice-trigger{min-height:102px;padding:16px}
+ .practice-title{font-size:19px}
+ .contact-section .contact-grid>section{padding:20px}
+ .contact-section h3{font-size:25px}
+ .guide-card-copy{padding:18px}
+ .practice-dialog-header{padding:20px}
+ .practice-dialog-header h2{font-size:24px}
+ .practice-services{padding:20px}
+ .reference-home .reference-areas a{padding:10px 8px}
+}
+.contact-section #consultation .form-row label:first-child{margin-top:14px}
+.contact-section #consultation textarea{height:112px}
+
+/* Credentials: a clear hierarchy inside each lawyer's disclosure. */
+.lawyer-credentials details{padding:0;border:0;border-bottom:1px solid var(--line,#d8cfc0);border-radius:0;background:transparent}
+.lawyer-name-dropdown summary{padding-bottom:16px}
+.lawyer-name-dropdown details[open] summary{margin-bottom:0;border-bottom:1px solid var(--line,#d8cfc0)}
+.lawyer-credentials h4{margin:22px 0 14px;font-family:inherit;font-size:14px;font-weight:600;line-height:1.45;letter-spacing:.055em;color:#80623d}
+.lawyer-credentials dl{margin:0;padding:0 0 22px;font-size:14px;line-height:1.55}
+.lawyer-credentials dl+h4{margin-top:0;padding-top:18px;border-top:1px solid var(--line,#d8cfc0)}
+.lawyer-credentials dl>div{margin:0}
+.lawyer-credentials dl>div+div{margin-top:17px}
+.lawyer-credentials dt{font-size:15px;font-weight:600;line-height:1.45;color:#29231d}
+.lawyer-credentials dd{margin:4px 0 0;font-size:14px;line-height:1.5;color:#655e54;overflow-wrap:anywhere}
+.lawyer-credentials dd+dd{margin-top:2px}
+@media(max-width:740px){
+ .lawyer-credentials h4{margin-top:20px}
+ .lawyer-credentials dl>div+div{margin-top:16px}
+}

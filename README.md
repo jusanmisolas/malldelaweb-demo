@@ -1,9 +1,25 @@
-# MALLDE Law
+# MALLDE Law — GitHub Pages upload
 
-Extract the ZIP and commit its contents to the root of your GitHub repository. Keep `index.html` and `.nojekyll` at the root, alongside the asset files and folders.
+Exported 7 December 2026 from published version 108.
+Source commit: ba700ea8335d08ddd012eddda8a9671eb7e114d6
 
-In the repository, open **Settings → Pages**. Under **Build and deployment**, select **Deploy from a branch**, then choose **main** and **/ (root)**. Save and open the Pages URL when GitHub finishes publishing.
+## Upload
 
-The site is static and requires no build command. Links are relative so the files work under a repository URL or at the root of a custom domain.
+1. Extract this ZIP.
+2. Upload all extracted files and folders to your repository root. Keep `articles` and `guide-images` intact.
+3. In GitHub Settings → Pages, select Deploy from a branch, your branch, and /(root).
+4. Wait for the Pages deployment to finish.
 
-The consultation form opens a prepared request in the visitor's email app. Direct submission requires a separate form or email service.
+The package supports a repository address and a custom domain. It does not include a CNAME file or change domain settings.
+
+## Included
+
+- Latest portraits and all three lawyers’ credentials
+- 12 practice areas and concise service lists
+- 66 client guides with sources
+- Updated FAQs, including the temporary IBP chapter-page link
+- Latest spelling and grammar corrections
+
+## Consultation form
+
+The form currently opens the visitor’s email app. Direct delivery to both Gmail inboxes is not yet connected. That Hestia mail setup was deferred. GitHub Pages cannot run a PHP mail handler.

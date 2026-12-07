@@ -12,3 +12,10 @@ document.querySelectorAll(".mobile-nav").forEach((menu) => {
     }
   });
 });
+
+// Dismiss an open mobile menu when the visitor returns to the page.
+document.addEventListener("click", (event) => {
+  document.querySelectorAll(".mobile-nav[open]").forEach((menu) => {
+    if (!menu.contains(event.target)) menu.open = false;
+  });
+});
