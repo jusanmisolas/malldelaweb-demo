@@ -1,10 +1,7 @@
-# MALLDE Law — latest upload files
+# MALLDE Law — updated upload files, 9 December 2026
 
-Exported 9 December 2026 from published version 111.
-Source commit: 8cbdf3972f648bfc027ab35049f3c863b3a73d93
+Extract the ZIP and upload ALL contents to your GitHub repository root, replacing matching files. Keep articles and guide-images folders intact. Keep your existing CNAME file.
 
-Extract this ZIP and upload its contents to the root of your GitHub Pages repository. Replace matching files and keep the articles and guide-images folders intact. Do not upload the ZIP itself. Keep any existing CNAME file and domain settings.
+Includes 66 guides, current credentials, Preferred lawyer dropdown, Basic Education headings for all three lawyers, and corrected portraits using NEW filenames to avoid old cached images. Upload both new portrait files together with index.html.
 
-Includes all 66 client guides, 12 practice areas, current credentials and FAQs, corrected portraits with original face regions restored, and the Preferred lawyer dropdown. Relative links support GitHub project pages and custom domains.
-
-The consultation form opens an email draft with the completed answers, including Preferred lawyer. Automatic delivery through Hestia remains pending; GitHub Pages cannot run PHP.
+The consultation form still opens an email draft; automatic Hestia delivery remains pending.
