@@ -20,6 +20,7 @@ consultation.addEventListener("submit", (event) => {
     `Email: ${String(fields.get("email")).trim()}`,
     `Phone: ${String(fields.get("phone")).trim()}`,
     `Practice area: ${service}`,
+    `Preferred lawyer: ${fields.get("lawyer") || "No preference"}`,
     `Consultation format: ${fields.get("format")}`,
   ];
   const preferredTime = new Intl.DateTimeFormat("en-PH", {

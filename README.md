@@ -1,25 +1,10 @@
-# MALLDE Law — GitHub Pages upload
+# MALLDE Law — latest upload files
 
-Exported 7 December 2026 from published version 108.
-Source commit: ba700ea8335d08ddd012eddda8a9671eb7e114d6
+Exported 9 December 2026 from published version 111.
+Source commit: 8cbdf3972f648bfc027ab35049f3c863b3a73d93
 
-## Upload
+Extract this ZIP and upload its contents to the root of your GitHub Pages repository. Replace matching files and keep the articles and guide-images folders intact. Do not upload the ZIP itself. Keep any existing CNAME file and domain settings.
 
-1. Extract this ZIP.
-2. Upload all extracted files and folders to your repository root. Keep `articles` and `guide-images` intact.
-3. In GitHub Settings → Pages, select Deploy from a branch, your branch, and /(root).
-4. Wait for the Pages deployment to finish.
+Includes all 66 client guides, 12 practice areas, current credentials and FAQs, corrected portraits with original face regions restored, and the Preferred lawyer dropdown. Relative links support GitHub project pages and custom domains.
 
-The package supports a repository address and a custom domain. It does not include a CNAME file or change domain settings.
-
-## Included
-
-- Latest portraits and all three lawyers’ credentials
-- 12 practice areas and concise service lists
-- 66 client guides with sources
-- Updated FAQs, including the temporary IBP chapter-page link
-- Latest spelling and grammar corrections
-
-## Consultation form
-
-The form currently opens the visitor’s email app. Direct delivery to both Gmail inboxes is not yet connected. That Hestia mail setup was deferred. GitHub Pages cannot run a PHP mail handler.
+The consultation form opens an email draft with the completed answers, including Preferred lawyer. Automatic delivery through Hestia remains pending; GitHub Pages cannot run PHP.
