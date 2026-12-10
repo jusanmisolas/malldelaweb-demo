@@ -1,7 +1,39 @@
 const consultation = document.querySelector("#consultation");
-consultation.addEventListener("submit", (event) => {
+consultation.addEventListener("submit", async (event) => {
   event.preventDefault();
   const fields = new FormData(consultation);
+  if (String(fields.get("company_website") || "").trim()) return;
+  if (consultation.dataset.endpoint) {
+    const button = consultation.querySelector('button[type="submit"]');
+    const status = document.querySelector('#consultation-status');
+    const showStatus = (message, state) => {
+      status.textContent = message;
+      status.dataset.state = state;
+      status.hidden = false;
+    };
+    button.disabled = true;
+    consultation.setAttribute('aria-busy', 'true');
+    showStatus('Sending your request…', 'pending');
+    try {
+      const tokenResponse = await fetch(consultation.dataset.endpoint, {credentials:'same-origin',cache:'no-store',headers:{Accept:'application/json'}});
+      const token = await tokenResponse.json();
+      if (!tokenResponse.ok || !token.csrf) throw new Error(token.message || 'The form is unavailable. Please call +63 917 125 3734 or email malldelawsecretary@gmail.com.');
+      fields.set('csrf', token.csrf);
+      const response = await fetch(consultation.dataset.endpoint, {method:'POST',body:fields,credentials:'same-origin',headers:{Accept:'application/json'}});
+      const result = await response.json();
+      if (!response.ok || !result.ok) throw new Error(result.message || 'Your request could not be sent. Please try again or call the office.');
+      showStatus('Your consultation request has been sent. Our office will contact you to confirm the schedule.', 'success');
+      consultation.reset();
+      consultation.dispatchEvent(new Event('reset-complete'));
+    } catch (error) {
+      showStatus(error.message || 'Your request could not be sent. Your entries are still here; please try again or contact the office.', 'error');
+    } finally {
+      button.disabled = false;
+      consultation.removeAttribute('aria-busy');
+      status.focus();
+    }
+    return;
+  }
   const name = String(fields.get("name")).trim();
   if (!name) {
     const input = consultation.elements.name;
@@ -33,7 +65,7 @@ consultation.addEventListener("submit", (event) => {
   if (concern) lines.push("", "Brief Background of Your Legal Concern:", concern);
   const subject = encodeURIComponent(`Consultation request — ${service}`);
   const body = encodeURIComponent(lines.join("\r\n"));
-  window.location.href = `mailto:malldelawsecretary@gmail.com?subject=${subject}&body=${body}`;
+  window.location.href = `mailto:malldelawsecretary@gmail.com,malldelawoffice@gmail.com?subject=${subject}&body=${body}`;
 });
 consultation.elements.name.addEventListener("input", (event) => {
   event.target.setCustomValidity("");
@@ -206,3 +238,5 @@ schedulePicker.addEventListener("click", (event) => {
     event.clientY < bounds.top || event.clientY > bounds.bottom;
   if (outside) schedulePicker.close();
 });
+
+consultation.addEventListener("reset-complete", () => { updateConsultationFormat(); });

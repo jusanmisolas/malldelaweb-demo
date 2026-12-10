@@ -1,7 +1,14 @@
-# MALLDE Law — updated upload files, 9 December 2026
+# MALLDE Law — GitHub Pages upload
 
-Extract the ZIP and upload ALL contents to your GitHub repository root, replacing matching files. Keep articles and guide-images folders intact. Keep your existing CNAME file.
+Latest published version: 125
+Exported: 10 December 2026
+Source commit: 7009515d826ef1194498b29c907b361290e06170
 
-Includes 66 guides, current credentials, Preferred lawyer dropdown, Basic Education headings for all three lawyers, and corrected portraits using NEW filenames to avoid old cached images. Upload both new portrait files together with index.html.
+1. Extract this ZIP.
+2. Upload ALL files and folders inside to your GitHub repository root, replacing matching files. Keep articles and guide-images intact. Do not upload the ZIP itself.
+3. Keep your existing CNAME file and domain settings.
+4. Wait for GitHub Pages deployment to finish, then refresh the site.
 
-The consultation form still opens an email draft; automatic Hestia delivery remains pending.
+Includes all 66 guides, corrected portraits, lawyer credentials and Basic Education headings, Preferred lawyer field, IBP fee document link, latest mobile/UI and padding work, side back-to-top icon, the parenthesized hotel landmark, payment and rescheduling FAQs, and Claire's corrected name spacing. Removed lawyer introductions and practice instructions remain removed.
+
+The consultation form opens an email draft to both office inboxes. Automatic mail delivery requires the separate Hestia setup; GitHub Pages cannot run PHP. No mail credentials are included.
