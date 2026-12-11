@@ -79,7 +79,7 @@ document.querySelectorAll('details[name]').forEach((details) => {
 
 // Show the current homepage section in both header menus.
 if (document.querySelector('.reference-home')) {
-  const sectionIds = ['about', 'practice', 'team', 'articles', 'contact'];
+  const sectionIds = ['about', 'practice', 'team', 'contact'];
   const sectionLinks = document.querySelectorAll('header nav a');
   let navTick = false;
   const updateCurrentSection = () => {
